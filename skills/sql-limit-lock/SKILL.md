@@ -1,0 +1,45 @@
+---
+name: sql-limit-lock
+description: "Checks that the LIMIT in a query is the number in the ticket. Use when writing a reporting query."
+license: MIT
+---
+
+# SQL limit
+
+The LIMIT number is the one in the ticket.
+
+This is for People putting a LIMIT on a query from the ticket. The script is the gate. Fix the draft until `pass` is true. Do not send, post, file, or submit it.
+
+## Ask for
+
+Paste the spec, schema, or allow list first. The draft may use only names and numbers copied from it.
+
+Do not invent numbers, names, dates, or quotes. If an input is missing, ask for it.
+
+## Draft
+
+Use this shape. The file `examples/input.json` is a passing example.
+
+```json
+{
+  "spec": "ticket row limit 100",
+  "anchor": "row limit",
+  "draft": "The row limit is 100."
+}
+```
+
+## Check
+
+From this skill directory:
+
+```bash
+python scripts/check.py check input.json
+```
+
+Read `pass` and `violations`. If `pass` is false, change the draft and run the script again. Do not delete a violation to make it pass.
+
+## Show this, then stop
+
+Show the draft and the spec line it came from. Do not deploy, merge, or run it against production.
+
+Ask: Ship it, or change it?
